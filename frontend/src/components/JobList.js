@@ -66,7 +66,7 @@ function JobList({ searchQuery }) {
                                 {job.description}
                             </Typography>
                             <Typography variant="h6" component="p" sx={{ fontWeight: 'bold' }}>
-                                Budget: ${job.budget ? parseFloat(job.budget).toFixed(2) : 'N/A'}
+                                Salary Budget: ₱{job.budget ? parseFloat(job.budget).toFixed(2) : 'N/A'}
                             </Typography>
                         </CardContent>
                     </Card>

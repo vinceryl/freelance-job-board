@@ -41,9 +41,13 @@ function CreateJobForm({ onJobPosted }) { // Accept a function to refresh the jo
             <Typography variant="h5" component="h2" gutterBottom>
                 Post a New Job
             </Typography>
-            <TextField label="Title" name="title" value={formData.title} onChange={handleChange} required fullWidth margin="normal" />
-            <TextField label="Description" name="description" value={formData.description} onChange={handleChange} required fullWidth multiline rows={4} margin="normal" />
-            <TextField label="Budget ($)" name="budget" type="number" value={formData.budget} onChange={handleChange} fullWidth margin="normal" />
+            
+            {/* --- THE LABELS ARE NOW UPDATED --- */}
+            <TextField label="Job Title*" name="title" value={formData.title} onChange={handleChange} required fullWidth margin="normal" />
+            <TextField label="Job Description*" name="description" value={formData.description} onChange={handleChange} required fullWidth multiline rows={4} margin="normal" />
+            
+            <TextField label="Salary Budget (PHP)" name="budget" type="number" value={formData.budget} onChange={handleChange} fullWidth margin="normal" />
+            
             <Button type="submit" variant="contained" color="primary" sx={{ mt: 2 }}>
                 Post Job
             </Button>

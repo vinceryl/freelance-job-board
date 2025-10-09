@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
 import JobList from '../components/JobList';
-import JobSearch from '../components/JobSearch'; // Import the new search component
+import Hero from '../components/Hero'; // Import your new Hero component
 
 function HomePage() {
-    // Create state to hold the current search query
+    // The state for the search query remains here, in the parent component
     const [searchQuery, setSearchQuery] = useState('');
 
-    // This function will be passed to the JobSearch component
+    // The handler function will be passed down to the Hero, which then passes it to JobSearch
     const handleSearch = (query) => {
         setSearchQuery(query);
     };
 
     return (
         <div>
-            {/* Render the search bar and pass the handler function */}
-            <JobSearch onSearch={handleSearch} />
+            {/* Render the Hero component at the top of the page */}
+            <Hero onSearch={handleSearch} />
 
-            {/* Pass the current search query down to the JobList component */}
+            {/* The JobList remains below, receiving the search query */}
             <JobList searchQuery={searchQuery} />
         </div>
     );

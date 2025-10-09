@@ -1,13 +1,32 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useEffect, useContext } from 'react'; // Add useEffect
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import { Button, TextField, Box, Typography, Alert } from '@mui/material';
 
-function UpdateClientProfile({ onProfileUpdate }) { // Prop to trigger refresh
+function UpdateClientProfile({ onProfileUpdate }) {
     const [companyName, setCompanyName] = useState('');
     const [message, setMessage] = useState('');
     const [isError, setIsError] = useState(false);
     const { token } = useContext(AuthContext);
+
+    // --- NEW: FETCH CURRENT PROFILE DATA ---
+    useEffect(() => {
+        const fetchProfile = async () => {
+            if (!token) return;
+            try {
+                const config = { headers: { 'Authorization': `Bearer ${token}` } };
+                const response = await axios.get('http://localhost:3001/api/profiles/client', config);
+                // Pre-fill the form with the current company name
+                if (response.data.company_name) {
+                    setCompanyName(response.data.company_name);
+                }
+            } catch (error) {
+                console.error("Failed to fetch client profile", error);
+            }
+        };
+        fetchProfile();
+    }, [token]); // Run this effect when the component loads (and token is available)
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -17,11 +36,9 @@ function UpdateClientProfile({ onProfileUpdate }) { // Prop to trigger refresh
             const config = { headers: { 'Authorization': `Bearer ${token}` } };
             const body = { company_name: companyName };
             const response = await axios.put('http://localhost:3001/api/profiles/client', body, config);
-            
             setIsError(false);
             setMessage(response.data.message);
             
-            // Call the refresh function if it exists
             if (onProfileUpdate) {
                 onProfileUpdate();
             }

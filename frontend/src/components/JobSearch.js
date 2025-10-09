@@ -12,7 +12,7 @@ function JobSearch({ onSearch }) {
     };
 
     return (
-        <Box sx={{ display: 'flex', alignItems: 'center', mb: 4, gap: 1 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <TextField
                 label="Search by keyword (e.g., 'React', 'Design')"
                 variant="outlined"

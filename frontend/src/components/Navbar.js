@@ -2,11 +2,9 @@ import React, { useContext } from 'react';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
-// --- NEW CODE STARTS HERE ---
-// Add Avatar and IconButton to the MUI imports
-import { AppBar, Toolbar, Typography, Button, Box, Avatar, IconButton } from '@mui/material';
-import AccountCircle from '@mui/icons-material/AccountCircle'; // Import the icon
-// --- NEW CODE ENDS HERE ---
+// CORRECTED: 'IconButton' is removed from the import list
+import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
+import AccountCircle from '@mui/icons-material/AccountCircle';
 
 function Navbar() {
     const { user, logout } = useContext(AuthContext);
@@ -28,27 +26,20 @@ function Navbar() {
                     </Typography>
 
                     {user ? (
-                        // If the user is logged in
                         <>
-                            {/* --- NEW CODE STARTS HERE --- */}
-                            <IconButton
-                                size="large"
-                                aria-label="account of current user"
+                            <Button
                                 color="inherit"
+                                component={RouterLink}
+                                to="/profile"
+                                startIcon={<AccountCircle />}
                             >
-                                <AccountCircle />
-                            </IconButton>
-                            <Typography sx={{ mr: 2 }}>
-                                {user.username} {/* Display the username from the context */}
-                            </Typography>
-                            {/* --- NEW CODE ENDS HERE --- */}
-
+                                {user.username}
+                            </Button>
                             {user.userType === 'client' && <Button color="inherit" component={RouterLink} to="/dashboard/client">Dashboard</Button>}
                             {user.userType === 'freelancer' && <Button color="inherit" component={RouterLink} to="/dashboard/freelancer">Dashboard</Button>}
                             <Button color="inherit" onClick={handleLogout}>Logout</Button>
                         </>
                     ) : (
-                        // If the user is logged out
                         <>
                             <Button color="inherit" component={RouterLink} to="/login">Login</Button>
                             <Button color="inherit" component={RouterLink} to="/register">Register</Button>
